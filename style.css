@@ -1,0 +1,728 @@
+/* =====================================================
+   NOVIQ — ملف التصميم (CSS)
+   كل جزء مكتوب فوقه بيعمل إيه
+   ===================================================== */
+
+/* الألوان والمتغيرات الأساسية — غيّر ألوان الموقع من هنا */
+:root {
+  --bk: #080808;
+  --ch: #11100e;
+  --or: #f28b24;
+  --go: #ffc36a;
+  --cr: #f4f0e9;
+  --mu: #b9b2a6;
+  --ln: rgba(242, 139, 36, 0.35);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* إعدادات عامة لكل العناصر (حساب الأبعاد) */
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+/* الصفحة: السكرول الناعم عند الضغط على روابط القايمة */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  height: 100%;
+}
+/* الخلفية السودا والخط والنص الأساسي */
+body {
+  margin: 0;
+  background: var(--bk);
+  color: var(--cr);
+  font-family: Sora, system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+/* شكل الروابط */
+a {
+  color: inherit;
+}
+/* شكل الأيقونات (خطوط بدون تعبئة) */
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* إطار التركيز عند التنقل بالكيبورد (سهولة الوصول) */
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--go);
+  outline-offset: 3px;
+}
+/* طبقة الغبار الدهبي المتحرك فوق الخلفية */
+#dust {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+/* layers */
+/* طبقات خلفية الكواكب: كل قسم له صورة بتتبدل مع السكرول */
+.bg {
+  position: fixed;
+  z-index: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* قسم Home — صورة الشمس (يمين) */
+.bg.home {
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 64%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 38%);
+  mask-image: linear-gradient(to right, transparent, #000 38%);
+}
+/* قسم About — صورة الأرض (شمال) */
+.bg.about {
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 52%;
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 45%);
+  mask-image: linear-gradient(to left, transparent, #000 45%);
+}
+/* قسم Services — صورة المريخ (يمين) */
+.bg.services {
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 34%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 55%);
+  mask-image: linear-gradient(to right, transparent, #000 55%);
+}
+/* قسم Projects — صورة زحل (فوق يمين) */
+.bg.projects {
+  right: 0;
+  top: 0;
+  height: 68%;
+  width: 44%;
+  -webkit-mask-image: radial-gradient(ellipse at 72% 35%, #000 30%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 72% 35%, #000 30%, transparent 72%);
+}
+/* قسم Contact — صورة المحطة الفضائية */
+.bg.contact {
+  right: 0;
+  top: 14%;
+  height: 72%;
+  width: 58%;
+  -webkit-mask-image: radial-gradient(ellipse at 62% 50%, #000 32%, transparent 74%);
+  mask-image: radial-gradient(ellipse at 62% 50%, #000 32%, transparent 74%);
+}
+/* في الموبايل صورة الخلفية بتملأ الشاشة كلها */
+@media (max-width: 820px) {
+  .bg {
+    left: 0 !important;
+    right: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+/* intro */
+/* شاشة الانترو (رجل الفضاء) — بتغطي الموقع لحد ما تخلص */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: #000;
+  overflow: hidden;
+  transition:
+    opacity 0.9s,
+    visibility 0.9s;
+}
+#intro.gone {
+  opacity: 0;
+  visibility: hidden;
+}
+/* صورة رجل الفضاء وحركة ظهورها */
+#aimg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  opacity: 0;
+  transform: scale(1.07);
+  transition:
+    opacity 2s ease,
+    transform 3s ease-out;
+}
+/* حركة تقريب الكاميرا على الشمس لما رجل الفضاء يسيبها */
+.astro-on #aimg {
+  opacity: 1;
+  transform: scale(1);
+}
+.release #aimg {
+  transform: scale(9);
+  transition: transform 1.7s cubic-bezier(0.6, 0, 0.9, 0.4);
+}
+/* وميض برتقالي في آخر الانترو */
+#flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #ffd48a, #f28b24 60%);
+  opacity: 0;
+  transition: opacity 1.2s ease 0.6s;
+}
+.release #flash {
+  opacity: 1;
+}
+/* لوجو NOVIQ وشعار Code the Future أثناء الانترو */
+#ilogo {
+  position: absolute;
+  left: 40%;
+  top: 40%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition:
+    opacity 1s,
+    letter-spacing 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#ilogo b {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  letter-spacing: 0.3em;
+  line-height: 1;
+}
+#ilogo b i {
+  font-style: normal;
+  color: var(--or);
+}
+#ilogo span {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 300;
+  opacity: 0;
+  transition: opacity 1s 0.8s;
+}
+.logo-on #ilogo {
+  opacity: 1;
+}
+.logo-on #ilogo b {
+  letter-spacing: 0.08em;
+}
+.logo-on #ilogo span {
+  opacity: 1;
+}
+.release #ilogo {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+/* لوجو الانترو في الموبايل */
+@media (max-width: 820px) {
+  #ilogo {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 12%;
+    transform: none;
+    text-align: center;
+  }
+}
+/* الأزرار (البرتقالي الأساسي + الشفاف ghost) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  cursor: pointer;
+  font:
+    600 0.9rem Sora,
+    sans-serif;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  background: var(--or);
+  color: #140a00;
+  text-decoration: none;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(242, 139, 36, 0.35);
+}
+.btn.ghost {
+  background: rgba(8, 8, 8, 0.55);
+  color: var(--cr);
+  border: 1px solid rgba(244, 240, 233, 0.35);
+}
+/* زرار تخطي الانترو Skip Intro */
+#skip {
+  position: absolute;
+  top: calc(22px + env(safe-area-inset-top, 0px));
+  right: 5vw;
+  z-index: 5;
+}
+/* header */
+/* الشريط العلوي الثابت */
+header {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 5vw 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(rgba(8, 8, 8, 0.9), transparent);
+}
+/* لوجو NOVIQ في الشريط */
+.logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+.logo i {
+  font-style: normal;
+  color: var(--or);
+}
+/* روابط القايمة (Home, About, ...) والرابط النشط بالبرتقالي */
+nav {
+  display: flex;
+  gap: 2.2rem;
+  font-size: 0.9rem;
+}
+nav a {
+  text-decoration: none;
+  color: var(--cr);
+  opacity: 0.8;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+  transition: 0.25s;
+}
+nav a:hover {
+  opacity: 1;
+}
+nav a.on {
+  color: var(--or);
+  opacity: 1;
+  border-color: var(--or);
+}
+/* زرار قايمة الموبايل (الهامبرجر) */
+#mb {
+  display: none;
+  background: none;
+  border: 1px solid var(--ln);
+  color: var(--cr);
+  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+}
+/* شكل القايمة في الموبايل */
+@media (max-width: 820px) {
+  #mb {
+    display: block;
+  }
+  header .btn {
+    display: none;
+  }
+  nav {
+    position: absolute;
+    top: 100%;
+    left: 5vw;
+    right: 5vw;
+    flex-direction: column;
+    gap: 0.4rem;
+    background: rgba(17, 16, 14, 0.96);
+    border: 1px solid var(--ln);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    display: none;
+  }
+  nav.open {
+    display: flex;
+  }
+}
+/* sections */
+/* المحتوى الرئيسي وأقسامه */
+main {
+  position: relative;
+  z-index: 5;
+}
+/* كل قسم بارتفاع الشاشة كلها */
+section {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 120px 6vw 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* حركة ظهور النصوص والكروت تدريجياً مع السكرول */
+.rv {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.9s ease var(--d, 0s),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+}
+.in .rv,
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+/* قسم Home — العنوان والفقرات والأزرار */
+#home .w {
+  max-width: 540px;
+}
+h1 {
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  line-height: 1.18;
+  margin: 0 0 1.4rem;
+}
+h1 em,
+h2 em {
+  font-style: normal;
+  color: var(--or);
+}
+/* الفقرات العادية */
+.p {
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  color: #e2dcd1;
+  margin: 0 0 0.9rem;
+}
+/* جملة NOVIQ — Code the Future */
+.tag {
+  color: var(--or);
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 1.2rem 0 1.6rem;
+}
+.row {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+/* زرار Watch Video (الدايرة + النص) */
+.pb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: none;
+  border: 0;
+  color: var(--cr);
+  font:
+    500 0.9rem Sora,
+    sans-serif;
+  cursor: pointer;
+}
+.pb span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--ln);
+  display: grid;
+  place-items: center;
+  background: rgba(242, 139, 36, 0.12);
+}
+.pb svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--or);
+  stroke: none;
+}
+.sm {
+  font-size: 1.05rem;
+  margin: 0 0 0.3rem;
+}
+/* عناوين الأقسام */
+h2 {
+  font-weight: 600;
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+.sub {
+  color: var(--or);
+  margin: 0 0 1.8rem;
+}
+/* قسم About — النص على اليمين */
+#about .w {
+  margin-left: auto;
+  max-width: 560px;
+}
+/* كروت Vision / Mission / Approach */
+.tri {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.8rem;
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  background: rgba(17, 16, 14, 0.7);
+  backdrop-filter: blur(6px);
+}
+.tri div {
+  padding: 1.1rem 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--mu);
+}
+.tri div + div {
+  border-left: 1px solid var(--ln);
+}
+.tri b {
+  display: block;
+  color: var(--or);
+  font-weight: 600;
+  margin: 0.4rem 0 0.3rem;
+  font-size: 0.9rem;
+}
+.tri svg {
+  width: 26px;
+  height: 26px;
+  color: var(--go);
+}
+/* في الشاشات الصغيرة الكروت الثلاثة تحت بعض */
+@media (max-width: 560px) {
+  .tri {
+    grid-template-columns: 1fr;
+  }
+  .tri div + div {
+    border-left: 0;
+    border-top: 1px solid var(--ln);
+  }
+}
+.center {
+  text-align: center;
+}
+/* قسم Services — شبكة الكروت الستة */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+/* كارت الخدمة وحركة الهوفر (يرتفع ويتوهج) */
+.card {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.2rem;
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  background: rgba(17, 16, 14, 0.78);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--or);
+  box-shadow: 0 10px 30px rgba(242, 139, 36, 0.15);
+}
+.card svg {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  color: var(--or);
+}
+.card h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+  line-height: 1.3;
+}
+.card p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--mu);
+}
+/* قسم Projects */
+#projects .w {
+  max-width: 800px;
+}
+/* شبكة كروت المشاريع */
+.pg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+/* كارت المشروع (صورة + اسم + وصف + تقنيات) */
+.pc {
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  background: rgba(17, 16, 14, 0.85);
+  overflow: hidden;
+  transition:
+    transform 0.3s,
+    border-color 0.3s;
+}
+.pc:hover {
+  transform: translateY(-5px);
+  border-color: var(--or);
+}
+.pc img {
+  width: 100%;
+  aspect-ratio: 2/1;
+  object-fit: cover;
+  display: block;
+}
+.pc div {
+  padding: 1rem;
+}
+.pc h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.95rem;
+}
+.pc p {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  color: var(--mu);
+}
+/* وسوم التقنيات الصغيرة */
+.chip {
+  display: inline-block;
+  font-size: 0.68rem;
+  border: 1px solid var(--ln);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  color: var(--go);
+  margin: 0 0.3rem 0.6rem 0;
+}
+.pc a {
+  color: var(--or);
+  font-size: 0.82rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+/* ملاحظة إن المشاريع placeholders */
+.note {
+  font-size: 0.75rem;
+  color: var(--mu);
+  margin-top: 1rem;
+}
+/* قسم Contact — بيانات التواصل */
+#contact .w {
+  max-width: 620px;
+}
+/* قائمة وسائل التواصل (إيميل، فيسبوك، واتساب، تيك توك) */
+.ct {
+  list-style: none;
+  padding: 0;
+  margin: 1.4rem 0 1.8rem;
+  display: grid;
+  gap: 0.9rem;
+}
+.ct a {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  font-size: 0.92rem;
+  transition: color 0.2s;
+}
+.ct a:hover {
+  color: var(--go);
+}
+.ct svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--or);
+}
+/* سطر Follow Us وأيقونات السوشيال */
+.fl {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+.fl a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--ln);
+  display: grid;
+  place-items: center;
+  color: var(--or);
+  transition: 0.25s;
+}
+.fl a:hover {
+  background: var(--or);
+  color: #140a00;
+}
+.fl svg {
+  width: 18px;
+  height: 18px;
+}
+/* تذييل الصفحة */
+footer {
+  position: relative;
+  z-index: 5;
+  padding: 24px 6vw;
+  color: var(--mu);
+  font-size: 0.8rem;
+}
+/* نافذة الفيديو (Watch Video) */
+#vm {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: rgba(0, 0, 0, 0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 5vw;
+}
+#vm.open {
+  display: flex;
+}
+.box {
+  width: min(860px, 100%);
+  background: var(--ch);
+  border: 1px solid var(--ln);
+  border-radius: 16px;
+  padding: 1rem;
+}
+#vm video {
+  width: 100%;
+  border-radius: 10px;
+  display: none;
+}
+.empty {
+  padding: 4rem 1rem;
+  text-align: center;
+  color: var(--mu);
+}
+/* لو المستخدم مفعّل تقليل الحركة: نقفل كل الأنيميشن */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01s !important;
+    animation-duration: 0.01s !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

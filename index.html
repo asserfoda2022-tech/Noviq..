@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>NOVIQ — Code the Future</title>
+    <meta
+      name="claude:search"
+      content="Cinematic website for NOVIQ, a technology startup building mobile apps, web platforms and AI solutions. Opens with an astronaut releasing a glowing sun, then scroll travels from the Sun to Earth, Mars, Saturn and deep space. Sections: home, about, services, projects, contact."
+    />
+    <!-- خط Sora من جوجل -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap"
+    />
+    <!-- ملف التصميم (CSS) -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- طبقة الغبار الدهبي المتحرك -->
+    <canvas id="dust"></canvas>
+
+    <!-- شاشة الانترو: رجل الفضاء + لوجو NOVIQ + زرار Skip Intro -->
+    <div id="intro" role="dialog" aria-label="Intro">
+      <canvas
+        id="istars"
+        style="
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          opacity: 0;
+          transition: opacity 1.5s;
+        "
+      ></canvas>
+      <img id="aimg" src="images/astro.png" alt="Astronaut holding a glowing sun" />
+      <div id="flash"></div>
+      <div id="ilogo">
+        <b>NOV<i>IQ</i></b
+        ><span>Code the Future.</span>
+      </div>
+      <button class="btn ghost" id="skip">Skip Intro ▸</button>
+    </div>
+
+    <!-- الشريط العلوي: اللوجو + القايمة + زرار Watch Video + زرار قايمة الموبايل -->
+    <header>
+      <a class="logo" href="#home">NOV<i>IQ</i></a>
+      <nav id="nav">
+        <a href="#home" data-s="0">Home</a><a href="#about" data-s="1">About</a
+        ><a href="#services" data-s="2">Services</a><a href="#projects" data-s="3">Projects</a
+        ><a href="#contact" data-s="4">Contact</a>
+      </nav>
+      <button class="btn ghost" id="w1">Watch Video ▸</button>
+      <button id="mb" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </header>
+
+    <!-- صور الكواكب في الخلفية — كل صورة بتظهر مع قسمها (الشمس، الأرض، المريخ، زحل، المحطة) -->
+    <div class="bg home" data-i="0"><img src="images/sun.png" alt="" /></div>
+    <div class="bg about" data-i="1"><img src="images/earth.png" alt="" /></div>
+    <div class="bg services" data-i="2"><img src="images/mars.png" alt="" /></div>
+    <div class="bg projects" data-i="3"><img src="images/saturn.png" alt="" /></div>
+    <div class="bg contact" data-i="4"><img src="images/station.png" alt="" /></div>
+
+    <!-- المحتوى الرئيسي (الأقسام الخمسة) -->
+    <main>
+      <!-- قسم Home: التعريف بالشركة + زراري Explore Our Work و Watch Video -->
+      <section id="home">
+        <div class="w">
+          <h1 class="rv">
+            NOVIQ is a technology startup turning <em>innovative ideas</em> into impactful digital
+            solutions.
+          </h1>
+          <p class="p rv" style="--d: 0.15s">
+            We build mobile applications, web platforms, and AI-powered solutions that address
+            real-world challenges.
+          </p>
+          <p class="p rv" style="--d: 0.25s">
+            Beyond technology development, we create educational content that inspires learning,
+            creativity, and growth.
+          </p>
+          <p class="p rv" style="--d: 0.35s">
+            Our mission is to shape a smarter future through innovation, collaboration, and
+            continuous learning.
+          </p>
+          <p class="tag rv" style="--d: 0.45s">NOVIQ — Code the Future.</p>
+          <div class="row rv" style="--d: 0.55s">
+            <a class="btn" href="#projects">Explore Our Work →</a
+            ><button class="pb" id="w2">
+              <span
+                ><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" /></svg></span
+              >Watch Video
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم About: Who We Are + Vision / Mission / Approach -->
+      <section id="about">
+        <div class="w">
+          <p class="sm rv">About NOVIQ</p>
+          <h2 class="rv" style="--d: 0.1s">Who <em>We</em> Are</h2>
+          <p class="p rv" style="--d: 0.2s">
+            We are a forward-thinking technology startup focused on turning innovative ideas into
+            impactful digital solutions.
+          </p>
+          <p class="p rv" style="--d: 0.3s">
+            We build mobile applications, web platforms, and AI-powered solutions that address
+            real-world challenges, and we create educational content that inspires learning,
+            creativity, and growth.
+          </p>
+          <div class="tri rv" style="--d: 0.4s">
+            <div>
+              <svg viewBox="0 0 24 24">
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                <circle cx="12" cy="12" r="3" /></svg
+              ><b>Our Vision</b>A smarter, more innovative digital world.
+            </div>
+            <div>
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="12" cy="12" r="1" /></svg
+              ><b>Our Mission</b>To shape a smarter future through innovation, collaboration, and
+              continuous learning.
+            </div>
+            <div>
+              <svg viewBox="0 0 24 24">
+                <path d="M4 12a8 8 0 0114-5M20 12a8 8 0 01-14 5M18 3v4h-4M6 21v-4h4" /></svg
+              ><b>Our Approach</b>Innovation, collaboration, and continuous learning.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم Services: كروت الخدمات الستة (الاسم + الوصف + الأيقونة) -->
+      <section id="services">
+        <div class="center">
+          <h2 class="rv">Our Services</h2>
+          <p class="sub rv" style="--d: 0.1s">What We Do</p>
+        </div>
+        <div class="grid">
+          <div class="card rv" style="--d: 0.1s">
+            <svg viewBox="0 0 24 24">
+              <rect x="7" y="2" width="10" height="20" rx="2" />
+              <path d="M11 18h2" />
+            </svg>
+            <div>
+              <h3>Mobile App Development</h3>
+              <p>Build powerful and intuitive mobile applications.</p>
+            </div>
+          </div>
+          <div class="card rv" style="--d: 0.18s">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+            </svg>
+            <div>
+              <h3>Web Development</h3>
+              <p>Create modern and scalable web platforms.</p>
+            </div>
+          </div>
+          <div class="card rv" style="--d: 0.26s">
+            <svg viewBox="0 0 24 24">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+              <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+              <circle cx="12" cy="12" r="2" />
+            </svg>
+            <div>
+              <h3>AI Solutions</h3>
+              <p>Leverage the power of AI for real-world impact.</p>
+            </div>
+          </div>
+          <div class="card rv" style="--d: 0.34s">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 20l1-4L16 5l3 3L8 19z" />
+              <path d="M14 7l3 3" />
+            </svg>
+            <div>
+              <h3>UI/UX &amp; Digital Design</h3>
+              <p>Design exceptional experiences.</p>
+            </div>
+          </div>
+          <div class="card rv" style="--d: 0.42s">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 003-3c0-6-4-11-8-11z" />
+              <circle cx="8" cy="10" r="1" />
+              <circle cx="12" cy="7" r="1" />
+              <circle cx="16" cy="9" r="1" />
+            </svg>
+            <div>
+              <h3>Creative &amp; Branding</h3>
+              <p>Build a memorable brand identity.</p>
+            </div>
+          </div>
+          <div class="card rv" style="--d: 0.5s">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 9l10-5 10 5-10 5z" />
+              <path d="M6 11v5c3 2 9 2 12 0v-5" />
+            </svg>
+            <div>
+              <h3>Learning Hub</h3>
+              <p>Learn, grow, and explore with NOVIQ.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم Projects: كروت المشاريع — حالياً placeholders، غيّر الاسم والوصف والصورة (images/p1.jpg ...) -->
+      <section id="projects">
+        <div class="w">
+          <h2 class="rv">Our Projects</h2>
+          <p class="sub rv" style="--d: 0.1s">Innovation in Action</p>
+          <div class="pg">
+            <div class="pc rv" style="--d: 0.15s">
+              <img src="images/p1.png" alt="Placeholder preview" />
+              <div>
+                <h3>Project Alpha</h3>
+                <p>Placeholder description. Replace with a real project.</p>
+                <span class="chip">Technology</span><span class="chip">Technology</span><br /><a
+                  href="#projects"
+                  >View Project →</a
+                >
+              </div>
+            </div>
+            <div class="pc rv" style="--d: 0.25s">
+              <img src="images/p2.png" alt="Placeholder preview" />
+              <div>
+                <h3>Project Beta</h3>
+                <p>Placeholder description. Replace with a real project.</p>
+                <span class="chip">Technology</span><span class="chip">Technology</span><br /><a
+                  href="#projects"
+                  >View Project →</a
+                >
+              </div>
+            </div>
+            <div class="pc rv" style="--d: 0.35s">
+              <img src="images/p3.png" alt="Placeholder preview" />
+              <div>
+                <h3>Project Gamma</h3>
+                <p>Placeholder description. Replace with a real project.</p>
+                <span class="chip">Technology</span><span class="chip">Technology</span><br /><a
+                  href="#projects"
+                  >View Project →</a
+                >
+              </div>
+            </div>
+          </div>
+          <p class="note rv">Placeholders only. Real NOVIQ projects will replace these.</p>
+        </div>
+      </section>
+
+      <!-- قسم Contact: بيانات التواصل (إيميل، فيسبوك، واتساب، تيك توك) + زرار Get in Touch -->
+      <section id="contact">
+        <div class="w">
+          <h2 class="rv">Contact Us</h2>
+          <p class="sub rv" style="--d: 0.1s">Let’s Build Something Amazing Together</p>
+          <ul class="ct rv" style="--d: 0.2s">
+            <li>
+              <a href="mailto:noviq6949@gmail.com"
+                ><svg viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 7l9 6 9-6" /></svg
+                >noviq6949@gmail.com</a
+              >
+            </li>
+            <li>
+              <a href="https://www.facebook.com/share/1WySMo8LfH/" target="_blank" rel="noopener"
+                ><svg viewBox="0 0 24 24">
+                  <path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" /></svg
+                >https://www.facebook.com/share/1WySMo8LfH/</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://whatsapp.com/channel/0029Vb9KHexGU3BHhZaARH0R"
+                target="_blank"
+                rel="noopener"
+                ><svg viewBox="0 0 24 24">
+                  <path d="M4 20l1.3-4A8 8 0 114 20z" />
+                  <path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" /></svg
+                >https://whatsapp.com/channel/0029Vb9KHexGU3BHhZaARH0R</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.tiktok.com/@noviq1_1?_r=1&amp;_t=ZS-9BTdwUPjTD4"
+                target="_blank"
+                rel="noopener"
+                ><svg viewBox="0 0 24 24">
+                  <path d="M14 3v12a3.5 3.5 0 11-3.5-3.5M14 3c0 3 2 5 5 5" /></svg
+                >https://www.tiktok.com/@noviq1_1</a
+              >
+            </li>
+          </ul>
+          <div class="row rv" style="--d: 0.3s">
+            <a class="btn" href="mailto:noviq6949@gmail.com">Get in Touch →</a>
+          </div>
+          <!-- أيقونات Follow Us -->
+          <div class="fl rv" style="--d: 0.4s">
+            Follow Us
+            <a
+              href="https://www.facebook.com/share/1WySMo8LfH/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Facebook"
+              ><svg viewBox="0 0 24 24">
+                <path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" /></svg
+            ></a>
+            <a
+              href="https://whatsapp.com/channel/0029Vb9KHexGU3BHhZaARH0R"
+              target="_blank"
+              rel="noopener"
+              aria-label="WhatsApp"
+              ><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 114 20z" /></svg
+            ></a>
+            <a
+              href="https://www.tiktok.com/@noviq1_1?_r=1&amp;_t=ZS-9BTdwUPjTD4"
+              target="_blank"
+              rel="noopener"
+              aria-label="TikTok"
+              ><svg viewBox="0 0 24 24">
+                <path d="M14 3v12a3.5 3.5 0 11-3.5-3.5M14 3c0 3 2 5 5 5" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- تذييل الصفحة -->
+    <footer>© 2026 NOVIQ — Code the Future.</footer>
+
+    <!-- نافذة الفيديو (بتتفتح من زرار Watch Video) -->
+    <div id="vm" role="dialog" aria-label="Company video">
+      <div class="box">
+        <video id="vid" controls playsinline></video>
+        <div class="empty" id="ve">Your company introduction video will appear here.</div>
+        <p style="text-align: right; margin: 0.6rem 0 0">
+          <button class="btn ghost" id="vc">Close</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- ملف الجافاسكريبت (الانترو + حركة السفر + القايمة + الفيديو) -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
